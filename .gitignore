@@ -1,0 +1,12 @@
+.env
+users.db
+*.db
+debug_last_crop.jpg
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pt
+*.onnx
+.idea/
+.vscode/
