@@ -26,6 +26,7 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 
 import jwt
+from dotenv import load_dotenv
 from fastapi import APIRouter
 from pydantic import BaseModel
 
@@ -33,7 +34,13 @@ from pydantic import BaseModel
 
 # ตอนใช้งานจริงให้ตั้ง environment variable ชื่อ FDA_SECRET_KEY
 # ห้ามปล่อยค่า default นี้ขึ้นเซิร์ฟเวอร์จริง ใครรู้คีย์นี้ปลอม token ได้ทันที
-SECRET_KEY = os.getenv("FDA_SECRET_KEY", "dev-only-change-me-before-deploy")
+load_dotenv(dotenv_path=pathlib.Path(__file__).with_name(".env"))
+SECRET_KEY = os.getenv("FDA_SECRET_KEY")
+
+if not SECRET_KEY:
+    raise RuntimeError(
+        "FDA_SECRET_KEY is not set. Please configure it in the environment."
+    )
 ALGORITHM = "HS256"
 TOKEN_DAYS = 30
 
