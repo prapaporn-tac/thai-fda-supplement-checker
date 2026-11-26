@@ -10,3 +10,6 @@ __pycache__/
 *.onnx
 .idea/
 .vscode/
+echo local.properties>> .gitignore
+echo .gradle/>> .gitignore
+echo build/>> .gitignore
